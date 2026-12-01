@@ -20,14 +20,14 @@ def choisir(candidats, rng, scores=None, T=None):
     if T == 0:
         best = [j for j, q in zip(candidats, qs) if q == m]
         return best[int(u * len(best))]
-    a = [math.exp(( q- m ) / T) for q in qs]
+    a = [math.exp(( q - m ) / T) for q in qs]
     total = sum(a)
     cumul = 0.0
     for j, aj in zip(candidats, a):
         cumul += aj / total
         if cumul > u:
             return j
-        return candidats[-1]
+    return candidats[-1]
 
 
 def tentative(objets, K, V, rng, scores=None, T=None):
