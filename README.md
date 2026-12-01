@@ -168,24 +168,27 @@ Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise p
 
 | Réglage | Succès / tentatives (total des 3 graines) | Taux |
 |---|---|---|
-| Uniforme | … | … |
-| Glouton par densité (T = 0) | … | … |
-| T = 0,05 | … | … |
-| T = 0,15 | … | … |
-| T = 0,30 | … | … |
-| T = 0,70 | … | … |
-| T = 2 | … | … |
+| Uniforme | 20/900 | 0.0222 |
+| Glouton par densité (T = 0) | 0/900 | 0.0000 |
+| T = 0,05 | 341/900 | 0.3789 |
+| T = 0,15 | 503/900 | 0.5589 |
+| T = 0,30 | 390/900 | 0.4333 |
+| T = 0,70 | 121/900 | 0.1344 |
+| T = 2 | 42/900 | 0.0467 |
 
 ### Question 8 — courbe et analyse
 
 ![Taux de succès en fonction de T](resultats/courbe_temperature.png)
 
-**Meilleur réglage essayé :** …
+**Meilleur réglage essayé :** T = 0.15, avec 503/900 = 0.5589
 
 **Explication de sa position** (rôle du premier choix, objets encore admissibles au deuxième tirage) :
 
-…
+- Premier tirage : il faut evite A et les plus petits objets. Avec les scores normalisés, A vaut 1, B et C valent environ 0.94,les petits objets valent 0. À T = 0,15, P(A) ≈ 0,42, P(B) = P(C) ≈ 0,29, et les petits objets ne pèsent presque rien (≈ 0,4 % au total). Si on tire A, c'est l'échec (il reste 2 de capacité). À T = 0,05, A écrase tout (P(B ou C) ≈ 0,38) : le premier tirage échoue trop souvent.
+- Deuxième tirage : après B (ou C), il reste 3 de capacité. A ne tient plus, restent l'autre objet (B ou C) et les 7 petits objets. À T = 0,15, P(bon objet) ≈ 0,99. À T = 0,7 ou 2, les 8 candidats deviennent presque équiprobables, donc cette probabilité s'effondre vers 1/8, et le premier tirage tombe souvent sur un petit objet, ce qui rend la réussite impossible.
+- Le taux est donc à peu près P(B ou C au 1er tirage) × P(bon objet au 2e tirage). Un T bas fait gagner sur le deuxième facteur mais perd sur le premier (A trop favorisé). Un T haut fait l'inverse. D'où la cloche avec un pic vers 0,15.
 
+meilleur réglage essayé » veut dire parmi les 5 températures testées. Le vrai optimum est quelque part entre 0,05 et 0,3, mais on ne l'a pas affiné.
 ---
 
 ## 4. Approfondissement (facultatif)

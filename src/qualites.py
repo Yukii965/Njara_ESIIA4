@@ -5,8 +5,9 @@ def qualites(objets, criteres):
         return [v / w for (w, v) in objets]
     raise ValueError(f"Critère inconnu : {criteres}")
 
+
 def normaliser(scores):
-    min, max = min(scores), max(scores)
-    if max == min:
+    minimum, maximum = min(scores), max(scores)
+    if maximum == minimum:
         return [1.0] * len(scores)
-    return [(s - min) / (max - min) for s in scores]
+    return [(s - minimum) / (maximum - minimum) for s in scores]
