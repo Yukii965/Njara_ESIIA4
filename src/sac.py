@@ -1,7 +1,8 @@
 import random
+import math
+
 
 def valider(objets, K, V, indices):
-    """objets = liste de (poids, valeur). indices = objets pris (x_i = 1)."""
     if len(set(indices)) != len(indices):
         return False
     if any(i < 0 or i >= len(objets) for i in indices):
@@ -10,12 +11,26 @@ def valider(objets, K, V, indices):
     valeur = sum(objets[i][1] for i in indices)
     return poids <= K and valeur >= V
 
-def choisir(candidats, rng):
-    """Tirage uniforme parmi les candidats."""
-    return rng.choice(candidats)
+def choisir(candidats, rng, scores=None, T=None):
+    u = rng.radom()
+    if scores is None:
+        return candidats[int(u * len(candidats))]    
+    qs = [scores[j] for j in candidats]
+    m = max(qs)
+    if T == 0:
+        best = [j for j, q in zip(candidats, qs) if q == m]
+        return best[int(u * len(best))]
+    a = [math.exp(( q- m ) / T) for q in qs]
+    total = sum(a)
+    cumul = 0.0
+    for j, aj in zip(candidats, a):
+        cumul += aj / total
+        if cumul > u:
+            return j
+        return candidats[-1]
 
-def tentative(objets, K, V, rng):
-    """Repart du sac vide. Retourne un sac validé, ou None."""
+
+def tentative(objets, K, V, rng, scores=None, T=None):
     sac, poids, valeur = [], 0, 0
     while True:
         if valeur >= V:
@@ -24,13 +39,12 @@ def tentative(objets, K, V, rng):
                      if j not in sac and poids + objets[j][0] <= K]
         if not candidats:
             return None
-        j = choisir(candidats, rng)
+        j = choisir(candidats, rng, scores, T)
         sac.append(j)
         poids += objets[j][0]
         valeur += objets[j][1]
 
 def solveur_budget(objets, K, V, budget, graine):
-    """Enchaîne les tentatives. Répond OUI ou INCONNU."""
     rng = random.Random(graine)
     for _ in range(budget):
         t = tentative(objets, K, V, rng)
