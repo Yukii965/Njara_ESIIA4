@@ -12,7 +12,7 @@ def valider(objets, K, V, indices):
     return poids <= K and valeur >= V
 
 def choisir(candidats, rng, scores=None, T=None):
-    u = rng.radom()
+    u = rng.random()
     if scores is None:
         return candidats[int(u * len(candidats))]    
     qs = [scores[j] for j in candidats]
