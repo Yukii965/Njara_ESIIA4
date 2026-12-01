@@ -79,10 +79,10 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 | Instance | Graine | Tentatives | Succès | Taux |
 |---|---|---|---|---|
-| `cours_3` | 101 | 196 | 300 | 0.653 |
-| `cours_3` | 202 | 198 | 300 | 0.660 |
-| `cours_3` | 303 | 201 | 300 | 0.670 |
-| **Total** | | 595 | 900 | 0.667 |
+| `cours_3` | 101 | 188 | 300 | 0.627 |
+| `cours_3` | 202 | 206 | 300 | 0.687 |
+| `cours_3` | 303 | 208 | 300 | 0.693 |
+| **Total** | | 602 | 900 | 0.669 |
 
 Écart entre notre prédiction et notre mesure, et explication :
 
